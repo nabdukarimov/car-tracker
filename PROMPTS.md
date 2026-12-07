@@ -7,6 +7,7 @@ Loyiha davomida AI'ga berilgan asosiy topshiriqlar (TZ talabi).
 3. **Dizayn** — «Tasdiqlayman. Mobile application dizaynini o'zing zamonaviy dizaynlardan foydalanib qil.»
 4. **Menyu animatsiyasi** — «Dizaynda pastdagi menyulardan bir-biriga o'tganda yangicha dizaynda qilib ber, eng so'nggi dizaynda, animatsiyalar bilan.»
 5. **Bosqichma-bosqich ishlash** — har bosqich oxirida natija ko'rsatildi (testlar, simulyator skrinshotlari), so'ng «Ha, commit va davom» bilan tasdiqlandi. Shu tarzda o'tilgan bosqichlar: mashinalar bo'limi, 14 kategoriyali xarajat formasi, xarajatlar ro'yxati va filtr, asosiy oyna holati, statistika, sayqal.
+6. **Topshirish** — «https://github.com/nabdukarimov/car-tracker. Ha, commit va davom qil. dev branchga push qilib ber yig'ilgan commitlarni.» Release APK, README (tavsif, skrinshotlar, ishga tushirish) tayyorlandi.
 
 ## Ish uslubi
 
