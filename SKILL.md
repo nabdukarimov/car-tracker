@@ -48,7 +48,7 @@ test/        calculations_test.dart
 - [x] **6. Asosiy oyna**
   - Ish: Tanlangan mashina kartasi va almashtirish, holat ko'rsatkichlari (probeg, moygacha km, sug'urta, texosmotr, balon, shu oy jami) ranglari bilan, xarajat qo'shish to'ri, mashina yo'q holati. Hisob-kitoblar `calculations.dart`da va unit testlari bilan.
   - Tayyor: Ko'rsatkichlar qo'lda hisoblangan natijaga mos; testlar yashil (US-1.4, US-1.5).
-- [ ] **7. Statistika bo'limi**
+- [x] **7. Statistika bo'limi**
   - Ish: Davr tanlash (oy, yil, hammasi), jami va soni, kategoriyalar bo'yicha doiraviy diagramma va foizli ro'yxat, oxirgi 6 oy ustunli diagrammasi.
   - Tayyor: Diagrammadagi summalar Xarajatlar bo'limidagi jami bilan bir xil; ma'lumot yo'q holati ko'rsatiladi.
 - [ ] **8. Sayqal va to'liq tekshiruv**
@@ -89,3 +89,5 @@ Bosqichlar davomida qabul qilingan muhim tanlovlar shu yerga sana bilan yoziladi
 - 2026-12-07 — 6-bosqich: moy chegaralari ikki xil — ≤ 1 000 km «yaqinlashmoqda» (kengaytirilgan talab), < 500 km esa yuqorida alohida qizil ogohlantirish (TZ, US-1.5). Ikkala talab ham bajariladi.
 - 2026-12-07 — 6-bosqich: balon uchun muddat qoidasi yo'q — ko'rsatkich faqat ma'lumot (rangsiz daraja). Kiritilmagan ko'rsatkich bosilsa mashina tahrirlash formasi ochiladi.
 - 2026-12-07 — 6-bosqich: kunlar farqi UTC sanalarda hisoblanadi — yozgi/qishki vaqt o'tishida kun 23 yoki 25 soat bo'lib, natija bir kunga siljimasin.
+- 2026-12-07 — 7-bosqich: Statistika davr filtri uchun Xarajatlar bo'limidagi `ExpenseFilter`dan foydalanadi — ikki bo'limdagi jami summa doim bir xil (widget test bilan tekshiriladi). Taqsimot, oxirgi 6 oy va qisqa summa formati — `lib/utils/statistics.dart`.
+- 2026-12-07 — 7-bosqich: ustunli diagrammada o'q raqamlari o'rniga har ustun tepasida qisqa summa («495 ming», «1 mln»); joriy oy to'q rangda. Halqa o'rtasida kategoriyalar soni — jami summa yuqoridagi kartada.
