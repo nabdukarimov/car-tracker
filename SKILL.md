@@ -42,7 +42,7 @@ test/        calculations_test.dart
 - [x] **4. Xarajat qo'shish**
   - Ish: Kategoriya tanlash, umumiy maydonlar + har kategoriyaga xos maydonlar, yoqilg'ida summani avtomatik hisoblash, saqlaganda mashina holatini yangilash (probeg, moy, balon, sug'urta, texosmotr).
   - Tayyor: 14 kategoriyaning har biri bo'yicha xarajat saqlanadi; summa/sana bo'sh bo'lsa saqlanmaydi; moy va sug'urta xarajati mashina ma'lumotini yangilaydi (US-1.2).
-- [ ] **5. Xarajatlar bo'limi**
+- [x] **5. Xarajatlar bo'limi**
   - Ish: Oylar bo'yicha guruhlangan ro'yxat (yangidan eskiga), kategoriya va davr filtri, filtrlangan jami, tahrirlash va o'chirish.
   - Tayyor: Filtr to'g'ri ishlaydi; tahrirlangan va o'chirilgan yozuv qayta ochilganda ham shunday qoladi (US-1.3, US-1.6).
 - [ ] **6. Asosiy oyna**
@@ -83,3 +83,6 @@ Bosqichlar davomida qabul qilingan muhim tanlovlar shu yerga sana bilan yoziladi
 - 2026-12-07 — 4-bosqich: 14 kategoriya uchun 14 ta ekran emas, bitta `ExpenseFormScreen`. Har kategoriya o'z maydonlarini ro'yxat sifatida beradi (`lib/models/expense_fields.dart`: matn, son, tanlov, belgi, sana) — yangi maydon qo'shish bitta qator.
 - 2026-12-07 — Xarajat mashina holatini o'zgartirish qoidalari sof funksiyada (`lib/utils/car_updates.dart`, unit testlar bilan). Qoidalar faqat «oldinga»: eski sanali xarajat yangiroq ma'lumotni orqaga qaytarmaydi. Xarajat va mashina o'zgarishi bitta tranzaksiyada yoziladi. Xarajat o'chirilganda mashina holati qaytarilmaydi (qaysi qiymat oldin bo'lganini bilib bo'lmaydi) — kerak bo'lsa mashina qo'lda tahrirlanadi.
 - 2026-12-07 — `CarCard`dagi qatorlar `Wrap`ga o'tkazildi: 320 px ekran va 1.6× shriftda toshib chiqayotgan edi (yangi test topdi).
+- 2026-12-07 — 5-bosqich: filtr, oylar bo'yicha guruhlash, jami va qatordagi qisqa tavsif sof funksiyalar (`lib/utils/expense_list.dart`) — ekrandan alohida unit test bilan tekshiriladi. «3 oy» = joriy oy va undan oldingi ikki oy.
+- 2026-12-07 — 5-bosqich: o'chirish ikki yo'l bilan — ro'yxatda chapga surish va tahrirlash oynasidagi savat tugmasi; ikkalasida ham tasdiq so'raladi. Kategoriya filtrida faqat shu mashinada uchraydigan kategoriyalar ko'rinadi (14 ta chip emas).
+- 2026-12-07 — 5-bosqich: pastki menyu ekran kengligi o'zgarganda (aylantirish) animatsiya paytida toshib chiqardi — tanlangan bandga qo'shimcha tashqi chegara qo'yildi (tor ekran testida topildi).

@@ -13,6 +13,7 @@ import '../../utils/car_updates.dart';
 import '../../utils/formatters.dart';
 import '../../utils/input_formatters.dart';
 import '../../utils/validators.dart';
+import '../../widgets/confirm_dialog.dart';
 import '../../widgets/date_field.dart';
 import '../../widgets/form_section.dart';
 import '../../widgets/plate_badge.dart';
@@ -219,6 +220,38 @@ class _ExpenseFormScreenState extends State<ExpenseFormScreen> {
     }
   }
 
+  /// Tahrirlanayotgan xarajatni tasdiq bilan o'chiradi. Mashina holati
+  /// (probeg, moy va h.k.) orqaga qaytarilmaydi — u keyingi yozuvlarga
+  /// ham bog'liq bo'lishi mumkin.
+  Future<void> _delete() async {
+    final e = widget.expense!;
+    final ok = await confirmDestructive(
+      context,
+      title: 'Xarajatni o\'chirasizmi?',
+      message:
+          '${e.category.label}, ${formatSum(e.amount)}, ${formatDate(e.date)}. '
+          'Bu amalni qaytarib bo\'lmaydi.',
+    );
+    if (!ok || !mounted) return;
+    final state = context.read<AppState>();
+    final messenger = ScaffoldMessenger.of(context);
+    final navigator = Navigator.of(context);
+    setState(() => _saving = true);
+    try {
+      await state.deleteExpense(e.id!);
+      navigator.pop();
+      messenger.showSnackBar(
+        SnackBar(content: Text('${e.category.label} xarajati o\'chirildi')),
+      );
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _saving = false);
+      messenger.showSnackBar(
+        const SnackBar(content: Text('O\'chirib bo\'lmadi')),
+      );
+    }
+  }
+
   // ---- Vidjetlar ----
 
   Widget _textField(DetailField f) {
@@ -356,6 +389,13 @@ class _ExpenseFormScreenState extends State<ExpenseFormScreen> {
       appBar: AppBar(
         title: Text(category.label),
         actions: [
+          if (_isEdit)
+            IconButton(
+              key: const ValueKey('delete-expense'),
+              tooltip: 'O\'chirish',
+              onPressed: _saving ? null : _delete,
+              icon: const Icon(Icons.delete_outline_rounded),
+            ),
           Padding(
             padding: const EdgeInsets.only(right: Gap.lg),
             child: PlateBadge(car.plateNumber, compact: true),

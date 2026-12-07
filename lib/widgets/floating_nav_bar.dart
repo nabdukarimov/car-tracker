@@ -134,61 +134,66 @@ class _NavButton extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: AnimatedContainer(
-          duration: duration,
-          curve: Motion.emphasized,
-          height: double.infinity,
-          constraints: BoxConstraints(
-            minWidth: NavMetrics.iconSlot,
-            maxWidth: selected ? maxWidth : NavMetrics.iconSlot,
-          ),
-          padding: EdgeInsets.symmetric(
-            horizontal: selected ? Gap.lg + Gap.xs : Gap.lg,
-          ),
-          decoration: BoxDecoration(
-            color: selected ? scheme.primary : Colors.transparent,
-            borderRadius: Radii.navAll,
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // Tanlanganda ikonka kichik «sakrash» bilan almashadi.
-              AnimatedSwitcher(
-                duration: duration,
-                switchInCurve: Curves.easeOutBack,
-                transitionBuilder: (child, animation) =>
-                    ScaleTransition(scale: animation, child: child),
-                child: Icon(
-                  selected ? item.selectedIcon : item.icon,
-                  key: ValueKey(selected),
-                  color: fg,
-                  size: 24,
-                ),
-              ),
-              // Nom faqat tanlangan bandda: kenglik silliq ochiladi.
-              Flexible(
-                child: AnimatedSize(
+        // Ekran kengligi o'zgarsa (aylantirish), animatsiya eski kenglikdan
+        // boshlanadi — tashqi chegara menyudan toshib chiqishga yo'l qo'ymaydi.
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: maxWidth),
+          child: AnimatedContainer(
+            duration: duration,
+            curve: Motion.emphasized,
+            height: double.infinity,
+            constraints: BoxConstraints(
+              minWidth: NavMetrics.iconSlot,
+              maxWidth: selected ? maxWidth : NavMetrics.iconSlot,
+            ),
+            padding: EdgeInsets.symmetric(
+              horizontal: selected ? Gap.lg + Gap.xs : Gap.lg,
+            ),
+            decoration: BoxDecoration(
+              color: selected ? scheme.primary : Colors.transparent,
+              borderRadius: Radii.navAll,
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // Tanlanganda ikonka kichik «sakrash» bilan almashadi.
+                AnimatedSwitcher(
                   duration: duration,
-                  curve: Motion.emphasized,
-                  child: selected
-                      ? Padding(
-                          padding: const EdgeInsets.only(left: Gap.sm),
-                          child: Text(
-                            item.label,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            softWrap: false,
-                            style: Theme.of(context).textTheme.labelLarge
-                                ?.copyWith(
-                                  color: fg,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                          ),
-                        )
-                      : const SizedBox.shrink(),
+                  switchInCurve: Curves.easeOutBack,
+                  transitionBuilder: (child, animation) =>
+                      ScaleTransition(scale: animation, child: child),
+                  child: Icon(
+                    selected ? item.selectedIcon : item.icon,
+                    key: ValueKey(selected),
+                    color: fg,
+                    size: 24,
+                  ),
                 ),
-              ),
-            ],
+                // Nom faqat tanlangan bandda: kenglik silliq ochiladi.
+                Flexible(
+                  child: AnimatedSize(
+                    duration: duration,
+                    curve: Motion.emphasized,
+                    child: selected
+                        ? Padding(
+                            padding: const EdgeInsets.only(left: Gap.sm),
+                            child: Text(
+                              item.label,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              softWrap: false,
+                              style: Theme.of(context).textTheme.labelLarge
+                                  ?.copyWith(
+                                    color: fg,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                            ),
+                          )
+                        : const SizedBox.shrink(),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

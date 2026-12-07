@@ -11,6 +11,7 @@ class EmptyState extends StatelessWidget {
     required this.message,
     this.actionLabel,
     this.onAction,
+    this.actionIcon = Icons.add_rounded,
   });
 
   final IconData icon;
@@ -18,6 +19,9 @@ class EmptyState extends StatelessWidget {
   final String message;
   final String? actionLabel;
   final VoidCallback? onAction;
+
+  /// Tugma ikonkasi; odatda «qo'shish».
+  final IconData actionIcon;
 
   @override
   Widget build(BuildContext context) {
@@ -67,7 +71,7 @@ class EmptyState extends StatelessWidget {
                     const SizedBox(height: Gap.xl),
                     FilledButton.icon(
                       onPressed: onAction,
-                      icon: const Icon(Icons.add_rounded),
+                      icon: Icon(actionIcon),
                       label: Text(actionLabel!),
                       style: FilledButton.styleFrom(
                         minimumSize: const Size(200, 52),

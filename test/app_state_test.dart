@@ -220,4 +220,47 @@ void main() {
     // Moy xarajati mashinaga yozgan o'zgarish ham bazada saqlangan.
     expect(state.selectedCar?.oilChangeDate, DateTime(2026, 12, 5));
   });
+
+  test('tahrirlangan va o\'chirilgan xarajat qayta ochilganda ham shunday '
+      '(US-1.6)', () async {
+    final dir = await Directory.systemTemp.createTemp('car_tracker_test');
+    final path = '${dir.path}/app.db';
+    addTearDown(() => dir.delete(recursive: true));
+
+    var state = await AppState.load(await openFileDatabase(path));
+    final car = await state.addCar(sampleCar());
+    Expense make(ExpenseCategory c, int sum) => Expense(
+      carId: car.id!,
+      category: c,
+      amount: sum,
+      date: DateTime(2026, 12, 1),
+      details: c == ExpenseCategory.repair ? {'work': 'Tormoz'} : const {},
+    );
+    final repair = await state.addExpense(make(ExpenseCategory.repair, 500000));
+    final wash = await state.addExpense(make(ExpenseCategory.wash, 50000));
+
+    await state.updateExpense(
+      Expense(
+        id: repair.id,
+        carId: car.id!,
+        category: ExpenseCategory.repair,
+        amount: 650000,
+        date: DateTime(2026, 12, 2),
+        note: 'Kolodka',
+        details: {'work': 'Tormoz kolodkasi'},
+      ),
+    );
+    await state.deleteExpense(wash.id!);
+    state.dispose();
+    await Future<void>.delayed(Duration.zero);
+
+    state = await AppState.load(await openFileDatabase(path));
+    addTearDown(state.dispose);
+    final e = state.expenses.single;
+    expect(e.id, repair.id);
+    expect(e.amount, 650000);
+    expect(e.date, DateTime(2026, 12, 2));
+    expect(e.note, 'Kolodka');
+    expect(e.details['work'], 'Tormoz kolodkasi');
+  });
 }

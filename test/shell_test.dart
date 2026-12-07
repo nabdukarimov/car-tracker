@@ -24,8 +24,13 @@ void main() {
 
     await tester.tap(navItem(1));
     await tester.pumpAndSettle();
-    expect(visibleText('Xarajatlar yo\'q'), findsOneWidget);
-    expect(visibleText('Hali mashina yo\'q'), findsNothing);
+    // Mashina yo'q — Xarajatlar bo'limi ham avval mashina qo'shishni so'raydi.
+    expect(
+      visibleText(
+        'Xarajatlar mashinaga bog\'lanadi — avval mashina qo\'shing.',
+      ),
+      findsOneWidget,
+    );
 
     await tester.tap(navItem(2));
     await tester.pumpAndSettle();
