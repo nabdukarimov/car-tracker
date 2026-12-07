@@ -2,6 +2,7 @@ import 'package:car_tracker/main.dart';
 import 'package:car_tracker/models/expense_category.dart';
 import 'package:car_tracker/models/expense_fields.dart';
 import 'package:car_tracker/models/fuel_type.dart';
+import 'package:car_tracker/screens/home/home_screen.dart';
 import 'package:car_tracker/state/app_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -28,7 +29,20 @@ void main() {
 
   Future<void> openCategory(WidgetTester tester, ExpenseCategory c) async {
     final tile = find.byKey(ValueKey('category-${c.name}'));
+    // To'r holat kartalaridan pastda — ListView uni ko'ringanda quradi.
+    await tester.scrollUntilVisible(
+      tile,
+      200,
+      scrollable: find
+          .descendant(
+            of: find.byType(HomeScreen),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    // Suzuvchi menyu ostidan chiqarish.
     await tester.ensureVisible(tile);
+    await tester.pumpAndSettle();
     await tester.tap(tile);
     await tester.pumpAndSettle();
   }
@@ -161,6 +175,11 @@ void main() {
     await openHome(tester);
 
     for (final c in ExpenseCategory.values) {
+      // Oldingi saqlash xabari pastki qatordagi kategoriyalarni yopmasin.
+      tester
+          .state<ScaffoldMessengerState>(find.byType(ScaffoldMessenger))
+          .clearSnackBars();
+      await tester.pumpAndSettle();
       await openCategory(tester, c);
       await enter(tester, 'amount', '100000');
       if (c.requiresMileage) await enter(tester, 'mileage', '85000');

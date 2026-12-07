@@ -45,7 +45,7 @@ test/        calculations_test.dart
 - [x] **5. Xarajatlar bo'limi**
   - Ish: Oylar bo'yicha guruhlangan ro'yxat (yangidan eskiga), kategoriya va davr filtri, filtrlangan jami, tahrirlash va o'chirish.
   - Tayyor: Filtr to'g'ri ishlaydi; tahrirlangan va o'chirilgan yozuv qayta ochilganda ham shunday qoladi (US-1.3, US-1.6).
-- [ ] **6. Asosiy oyna**
+- [x] **6. Asosiy oyna**
   - Ish: Tanlangan mashina kartasi va almashtirish, holat ko'rsatkichlari (probeg, moygacha km, sug'urta, texosmotr, balon, shu oy jami) ranglari bilan, xarajat qo'shish to'ri, mashina yo'q holati. Hisob-kitoblar `calculations.dart`da va unit testlari bilan.
   - Tayyor: Ko'rsatkichlar qo'lda hisoblangan natijaga mos; testlar yashil (US-1.4, US-1.5).
 - [ ] **7. Statistika bo'limi**
@@ -86,3 +86,6 @@ Bosqichlar davomida qabul qilingan muhim tanlovlar shu yerga sana bilan yoziladi
 - 2026-12-07 — 5-bosqich: filtr, oylar bo'yicha guruhlash, jami va qatordagi qisqa tavsif sof funksiyalar (`lib/utils/expense_list.dart`) — ekrandan alohida unit test bilan tekshiriladi. «3 oy» = joriy oy va undan oldingi ikki oy.
 - 2026-12-07 — 5-bosqich: o'chirish ikki yo'l bilan — ro'yxatda chapga surish va tahrirlash oynasidagi savat tugmasi; ikkalasida ham tasdiq so'raladi. Kategoriya filtrida faqat shu mashinada uchraydigan kategoriyalar ko'rinadi (14 ta chip emas).
 - 2026-12-07 — 5-bosqich: pastki menyu ekran kengligi o'zgarganda (aylantirish) animatsiya paytida toshib chiqardi — tanlangan bandga qo'shimcha tashqi chegara qo'yildi (tor ekran testida topildi).
+- 2026-12-07 — 6-bosqich: moy chegaralari ikki xil — ≤ 1 000 km «yaqinlashmoqda» (kengaytirilgan talab), < 500 km esa yuqorida alohida qizil ogohlantirish (TZ, US-1.5). Ikkala talab ham bajariladi.
+- 2026-12-07 — 6-bosqich: balon uchun muddat qoidasi yo'q — ko'rsatkich faqat ma'lumot (rangsiz daraja). Kiritilmagan ko'rsatkich bosilsa mashina tahrirlash formasi ochiladi.
+- 2026-12-07 — 6-bosqich: kunlar farqi UTC sanalarda hisoblanadi — yozgi/qishki vaqt o'tishida kun 23 yoki 25 soat bo'lib, natija bir kunga siljimasin.
