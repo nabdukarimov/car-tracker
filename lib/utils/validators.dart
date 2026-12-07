@@ -66,4 +66,20 @@ abstract final class Validators {
     }
     return null;
   }
+
+  /// Xarajat summasi: majburiy va noldan katta (US-1.2).
+  static String? amount(String? value) {
+    final v = parseGroupedInt(value ?? '');
+    if (v == null) return requiredMessage;
+    if (v <= 0) return 'Summa noldan katta bo\'lishi kerak';
+    return null;
+  }
+
+  /// Ixtiyoriy kasr son; kiritilsa noldan katta.
+  static String? positiveDecimal(String? value) {
+    if (value == null || value.trim().isEmpty) return null;
+    final v = parseDecimal(value);
+    if (v == null || v <= 0) return 'Noldan katta son kiriting';
+    return null;
+  }
 }

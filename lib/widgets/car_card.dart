@@ -100,36 +100,33 @@ class CarCard extends StatelessWidget {
                         ],
                       ),
                       const SizedBox(height: Gap.xs),
-                      Row(
+                      // Wrap: tor ekran yoki katta shriftda sig'magan qism
+                      // keyingi qatorga o'tadi (Row bo'lsa toshib chiqardi).
+                      Wrap(
+                        spacing: Gap.sm,
+                        runSpacing: Gap.xs,
+                        crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
-                          PlateBadge(car.plateNumber, compact: true),
-                          const SizedBox(width: Gap.sm),
+                          // Raqam lavhasi bo'linmaydi — kerak bo'lsa kichrayadi.
+                          FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: PlateBadge(car.plateNumber, compact: true),
+                          ),
                           Text('${car.year}', style: muted),
                         ],
                       ),
                       const SizedBox(height: Gap.sm),
-                      Row(
+                      Wrap(
+                        spacing: Gap.md,
+                        runSpacing: Gap.xs,
                         children: [
-                          Icon(
-                            fuelIcon(car.fuelType),
-                            size: 16,
-                            color: scheme.onSurfaceVariant,
+                          _Meta(
+                            icon: fuelIcon(car.fuelType),
+                            label: car.fuelType.label,
                           ),
-                          const SizedBox(width: Gap.xs),
-                          Text(car.fuelType.label, style: muted),
-                          const SizedBox(width: Gap.md),
-                          Icon(
-                            Icons.speed_rounded,
-                            size: 16,
-                            color: scheme.onSurfaceVariant,
-                          ),
-                          const SizedBox(width: Gap.xs),
-                          Flexible(
-                            child: Text(
-                              formatKm(car.mileage),
-                              style: muted,
-                              overflow: TextOverflow.ellipsis,
-                            ),
+                          _Meta(
+                            icon: Icons.speed_rounded,
+                            label: formatKm(car.mileage),
                           ),
                         ],
                       ),
@@ -142,6 +139,36 @@ class CarCard extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Ikonka + qisqa matn (yoqilg'i turi, probeg).
+class _Meta extends StatelessWidget {
+  const _Meta({required this.icon, required this.label});
+
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 16, color: scheme.onSurfaceVariant),
+        const SizedBox(width: Gap.xs),
+        Flexible(
+          child: Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(
+              context,
+            ).textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+          ),
+        ),
+      ],
     );
   }
 }

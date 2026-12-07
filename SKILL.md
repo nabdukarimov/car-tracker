@@ -39,7 +39,7 @@ test/        calculations_test.dart
 - [x] **3. Mashinalar bo'limi**
   - Ish: Ro'yxat, bo'limlarga ajratilgan ro'yxatdan o'tkazish formasi (asosiy, yoqilg'i, probeg, motor moyi, balonlar, hujjatlar), validatsiya, tanlash, tahrirlash, o'chirish (tasdiq bilan). Elektr mashinada moy bo'limi yashiriladi.
   - Tayyor: Majburiy maydon bo'sh bo'lsa saqlanmaydi; bir nechta mashina saqlanadi va tanlash ishlaydi (US-1.1).
-- [ ] **4. Xarajat qo'shish**
+- [x] **4. Xarajat qo'shish**
   - Ish: Kategoriya tanlash, umumiy maydonlar + har kategoriyaga xos maydonlar, yoqilg'ida summani avtomatik hisoblash, saqlaganda mashina holatini yangilash (probeg, moy, balon, sug'urta, texosmotr).
   - Tayyor: 14 kategoriyaning har biri bo'yicha xarajat saqlanadi; summa/sana bo'sh bo'lsa saqlanmaydi; moy va sug'urta xarajati mashina ma'lumotini yangilaydi (US-1.2).
 - [ ] **5. Xarajatlar bo'limi**
@@ -80,3 +80,6 @@ Bosqichlar davomida qabul qilingan muhim tanlovlar shu yerga sana bilan yoziladi
 - 2026-12-07 — 3-bosqich: «Mashina qo'shish» tugmasi `FloatingActionButton` emas, sarlavhadagi `IconButton.filled` — suzuvchi menyu FAB'ni yopib qo'yardi. AppBar o'z `IconButtonTheme`i bilan ikonka rangini xiralashtirgani uchun tugma ranglari aniq beriladi.
 - 2026-12-07 — Formada xatolar birinchi «Saqlash» bosilgandan keyin chiqadi (`AutovalidateMode` shu paytdan `always`); erkin matn maydonlarida `autocorrect: false` (iOS «Oq»ni «Oh»ga o'zgartirardi).
 - 2026-12-07 — Suzuvchi menyu kengligi chegaralandi (uzun nom «…» bilan qisqaradi), bo'sh holat kichik ekranda aylantiriladi — 320 px ekran va 1.6× shriftda ham toshib chiqmaydi (testda tekshiriladi).
+- 2026-12-07 — 4-bosqich: 14 kategoriya uchun 14 ta ekran emas, bitta `ExpenseFormScreen`. Har kategoriya o'z maydonlarini ro'yxat sifatida beradi (`lib/models/expense_fields.dart`: matn, son, tanlov, belgi, sana) — yangi maydon qo'shish bitta qator.
+- 2026-12-07 — Xarajat mashina holatini o'zgartirish qoidalari sof funksiyada (`lib/utils/car_updates.dart`, unit testlar bilan). Qoidalar faqat «oldinga»: eski sanali xarajat yangiroq ma'lumotni orqaga qaytarmaydi. Xarajat va mashina o'zgarishi bitta tranzaksiyada yoziladi. Xarajat o'chirilganda mashina holati qaytarilmaydi (qaysi qiymat oldin bo'lganini bilib bo'lmaydi) — kerak bo'lsa mashina qo'lda tahrirlanadi.
+- 2026-12-07 — `CarCard`dagi qatorlar `Wrap`ga o'tkazildi: 320 px ekran va 1.6× shriftda toshib chiqayotgan edi (yangi test topdi).

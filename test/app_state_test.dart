@@ -160,6 +160,22 @@ void main() {
       expect(state.expenses, isEmpty);
     });
 
+    test('moy xarajati mashina holatini ham yangilaydi va saqlaydi', () async {
+      await state.addExpense(
+        Expense(
+          carId: car.id!,
+          category: ExpenseCategory.oil,
+          amount: 350000,
+          date: DateTime(2026, 12, 5),
+          mileage: 90000,
+        ),
+      );
+
+      expect(state.selectedCar?.mileage, 90000);
+      expect(state.selectedCar?.oilChangeMileage, 90000);
+      expect(state.selectedCar?.oilChangeDate, DateTime(2026, 12, 5));
+    });
+
     test('har mashina faqat o\'z xarajatlarini ko\'radi', () async {
       await state.addExpense(expense(DateTime(2026, 12, 1)));
       final other = await state.addCar(sampleCar(brand: 'BYD'));
@@ -201,5 +217,7 @@ void main() {
 
     await state.selectCar(b.id!);
     expect(state.expenses.single.amount, 350000);
+    // Moy xarajati mashinaga yozgan o'zgarish ham bazada saqlangan.
+    expect(state.selectedCar?.oilChangeDate, DateTime(2026, 12, 5));
   });
 }

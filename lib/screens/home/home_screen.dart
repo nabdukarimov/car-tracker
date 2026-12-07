@@ -4,12 +4,13 @@ import 'package:provider/provider.dart';
 import '../../state/app_state.dart';
 import '../../theme/app_tokens.dart';
 import '../../widgets/car_card.dart';
+import '../../widgets/category_grid.dart';
 import '../../widgets/empty_state.dart';
 import '../cars/car_form_screen.dart';
+import '../expenses/expense_form_screen.dart';
 
 /// Asosiy oyna: tanlangan mashina, uning holati va xarajat qo'shish.
-/// Holat va xarajat qo'shish 4- va 6-bosqichlarda qo'shiladi; hozircha
-/// tanlangan mashina kartasi.
+/// Holat ko'rsatkichlari 6-bosqichda qo'shiladi.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key, required this.onOpenCars});
 
@@ -32,11 +33,13 @@ class HomeScreen extends StatelessWidget {
               onAction: () => CarFormScreen.open(context),
             )
           : ListView(
-              padding: const EdgeInsets.fromLTRB(
+              // Suzuvchi menyu ostida qolmasligi uchun uning balandligi
+              // (MediaQuery orqali keladi) pastki bo'shliqqa qo'shiladi.
+              padding: EdgeInsets.fromLTRB(
                 Gap.lg,
                 Gap.sm,
                 Gap.lg,
-                Gap.lg,
+                Gap.lg + MediaQuery.paddingOf(context).bottom,
               ),
               children: [
                 CarCard(
@@ -46,6 +49,24 @@ class HomeScreen extends StatelessWidget {
                   trailing: const Padding(
                     padding: EdgeInsets.only(right: Gap.sm),
                     child: Icon(Icons.swap_horiz_rounded),
+                  ),
+                ),
+                const SizedBox(height: Gap.xl),
+                Text(
+                  'Xarajat qo\'shish',
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                const SizedBox(height: Gap.md),
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(Gap.md),
+                    child: CategoryGrid(
+                      onSelected: (c) => ExpenseFormScreen.open(
+                        context,
+                        car: car,
+                        category: c,
+                      ),
+                    ),
                   ),
                 ),
               ],

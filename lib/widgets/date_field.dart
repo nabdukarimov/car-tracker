@@ -14,6 +14,8 @@ class DateField extends StatelessWidget {
     required this.lastDate,
     this.icon = Icons.event_rounded,
     this.helper,
+    this.errorText,
+    this.clearable = true,
   });
 
   final String label;
@@ -23,6 +25,12 @@ class DateField extends StatelessWidget {
   final DateTime lastDate;
   final IconData icon;
   final String? helper;
+
+  /// Majburiy sana tanlanmagan bo'lsa ko'rsatiladigan xato.
+  final String? errorText;
+
+  /// `false` bo'lsa tozalash tugmasi yo'q (majburiy sanalar uchun).
+  final bool clearable;
 
   Future<void> _pick(BuildContext context) async {
     final now = DateTime.now();
@@ -47,8 +55,9 @@ class DateField extends StatelessWidget {
         decoration: InputDecoration(
           labelText: label,
           helperText: helper,
+          errorText: errorText,
           prefixIcon: Icon(icon),
-          suffixIcon: v == null
+          suffixIcon: v == null || !clearable
               ? null
               : IconButton(
                   tooltip: 'Tozalash',

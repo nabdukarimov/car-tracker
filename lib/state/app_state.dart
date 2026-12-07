@@ -6,6 +6,7 @@ import '../data/expense_repository.dart';
 import '../data/settings_repository.dart';
 import '../models/car.dart';
 import '../models/expense.dart';
+import '../utils/car_updates.dart';
 
 /// Ilovaning umumiy holati: mashinalar, tanlangan mashina va uning
 /// xarajatlari. Ekranlar shu yerdan o'qiydi va o'zgarishni shu orqali
@@ -100,17 +101,38 @@ class AppState extends ChangeNotifier {
 
   // ---- Xarajatlar ----
 
-  Future<Expense> addExpense(Expense expense) async {
-    final saved = await _expenses.insert(expense);
+  /// Xarajatni saqlaydi va mashina ma'lumotini unga qarab yangilaydi
+  /// (probeg, moy, balon, sug'urta, texosmotr — `applyExpense`).
+  /// Ikkalasi bitta tranzaksiyada: yo ikkalasi yoziladi, yo hech biri.
+  Future<Expense> addExpense(Expense expense) =>
+      _saveExpense(expense, (repo) => repo.insert(expense));
+
+  Future<void> updateExpense(Expense expense) =>
+      _saveExpense(expense, (repo) async {
+        await repo.update(expense);
+        return expense;
+      });
+
+  Future<Expense> _saveExpense(
+    Expense expense,
+    Future<Expense> Function(ExpenseRepository repo) write,
+  ) async {
+    final car = _carList.where((c) => c.id == expense.carId).firstOrNull;
+    final updated = car == null ? null : applyExpense(car, expense);
+    final carChanged = updated != null && !identical(updated, car);
+
+    final saved = await _database.db.transaction((txn) async {
+      final result = await write(ExpenseRepository(txn));
+      if (carChanged) await CarRepository(txn).update(updated);
+      return result;
+    });
+
+    if (carChanged) {
+      _carList = [for (final c in _carList) c.id == updated.id ? updated : c];
+    }
     await _reloadExpenses();
     notifyListeners();
     return saved;
-  }
-
-  Future<void> updateExpense(Expense expense) async {
-    await _expenses.update(expense);
-    await _reloadExpenses();
-    notifyListeners();
   }
 
   Future<void> deleteExpense(int id) async {

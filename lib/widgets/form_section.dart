@@ -11,11 +11,16 @@ class FormSection extends StatelessWidget {
     required this.title,
     required this.children,
     this.subtitle,
+    this.color,
   });
 
   final IconData icon;
   final String title;
   final String? subtitle;
+
+  /// Ikonka rangi (masalan xarajat kategoriyasi rangi); berilmasa —
+  /// temaning asosiy rangi.
+  final Color? color;
   final List<Widget> children;
 
   @override
@@ -35,10 +40,16 @@ class FormSection extends StatelessWidget {
                   width: 36,
                   height: 36,
                   decoration: BoxDecoration(
-                    color: scheme.primaryContainer,
+                    color:
+                        color?.withValues(alpha: 0.15) ??
+                        scheme.primaryContainer,
                     borderRadius: BorderRadius.circular(Radii.control - 4),
                   ),
-                  child: Icon(icon, size: 20, color: scheme.onPrimaryContainer),
+                  child: Icon(
+                    icon,
+                    size: 20,
+                    color: color ?? scheme.onPrimaryContainer,
+                  ),
                 ),
                 const SizedBox(width: Gap.md),
                 Expanded(
