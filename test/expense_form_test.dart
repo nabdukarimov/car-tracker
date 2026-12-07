@@ -1,4 +1,6 @@
 import 'package:car_tracker/main.dart';
+import 'package:car_tracker/screens/expenses/expense_form_screen.dart';
+import 'package:car_tracker/models/expense.dart';
 import 'package:car_tracker/models/expense_category.dart';
 import 'package:car_tracker/models/expense_fields.dart';
 import 'package:car_tracker/models/fuel_type.dart';
@@ -147,6 +149,57 @@ void main() {
     expect(e.details[DetailKeys.unitPrice], 12500);
     // Probeg kattaroq — mashina probegi yangilangan.
     expect(state.selectedCar?.mileage, 86000);
+  });
+
+  testWidgets('qo\'lda tuzatilgan yoqilg\'i summasi maydonni bosganda '
+      'o\'zgarmaydi', (tester) async {
+    await openHome(tester);
+    // Chegirma bilan: 40 × 12 500 = 500 000, lekin to'langan 480 000.
+    final saved = (await tester.runAsync(
+      () => state.addExpense(
+        Expense(
+          carId: state.selectedCar!.id!,
+          category: ExpenseCategory.fuel,
+          amount: 480000,
+          date: DateTime.now(),
+          details: {DetailKeys.quantity: 40.0, DetailKeys.unitPrice: 12500},
+        ),
+      ),
+    ))!;
+    await tester.pumpAndSettle();
+
+    final context = tester.element(find.byType(HomeScreen));
+    ExpenseFormScreen.open(
+      context,
+      car: state.selectedCar!,
+      category: ExpenseCategory.fuel,
+      expense: saved,
+    );
+    await tester.pumpAndSettle();
+    expect(fieldText(tester, 'amount'), '480\u202F000');
+
+    // Faqat ko'rish uchun bosish — kursor o'zgaradi, matn emas.
+    await tester.tap(
+      find.byKey(const ValueKey('detail-${DetailKeys.quantity}')),
+    );
+    await tester.tap(
+      find.byKey(const ValueKey('detail-${DetailKeys.unitPrice}')),
+    );
+    await tester.pump();
+    expect(fieldText(tester, 'amount'), '480\u202F000');
+    await save(tester);
+    expect(state.expenses.single.amount, 480000);
+
+    // Miqdor haqiqatan o'zgarsa — summa qayta hisoblanadi.
+    ExpenseFormScreen.open(
+      tester.element(find.byType(HomeScreen)),
+      car: state.selectedCar!,
+      category: ExpenseCategory.fuel,
+      expense: state.expenses.single,
+    );
+    await tester.pumpAndSettle();
+    await enter(tester, 'detail-${DetailKeys.quantity}', '41');
+    expect(fieldText(tester, 'amount'), '512\u202F500');
   });
 
   testWidgets('moyda probeg majburiy va mashina moy ma\'lumoti yangilanadi', (

@@ -356,7 +356,9 @@ class _CarFormScreenState extends State<CarFormScreen> {
               ),
               // Elektr mashinada motor moyi yo'q — bo'lim silliq yashiriladi.
               AnimatedSize(
-                duration: Motion.medium,
+                duration: MediaQuery.disableAnimationsOf(context)
+                    ? Duration.zero
+                    : Motion.medium,
                 curve: Motion.emphasized,
                 alignment: Alignment.topCenter,
                 child: _fuel.hasEngineOil

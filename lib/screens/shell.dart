@@ -16,6 +16,7 @@ class AppShell extends StatefulWidget {
 }
 
 class _AppShellState extends State<AppShell> {
+  static const homeTab = 0;
   static const carsTab = 3;
 
   static const _items = [
@@ -55,7 +56,7 @@ class _AppShellState extends State<AppShell> {
         children: [
           HomeScreen(onOpenCars: () => _select(carsTab)),
           const ExpensesScreen(),
-          const StatsScreen(),
+          StatsScreen(onAddExpense: () => _select(homeTab)),
           const CarsScreen(),
         ],
       ),

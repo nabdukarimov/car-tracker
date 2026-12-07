@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../theme/app_tokens.dart';
+
 /// Davlat raqami — haqiqiy raqam lavhasiga o'xshash ko'rinishda:
 /// oq fon, qora hoshiya, qalin harflar. Rejimdan qat'i nazar oq qoladi.
 class PlateBadge extends StatelessWidget {
@@ -27,14 +29,14 @@ class PlateBadge extends StatelessWidget {
         vertical: compact ? 2 : 3,
       ),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: const Color(0xFF111827), width: 1.5),
+        color: PlateColors.background,
+        borderRadius: BorderRadius.circular(Radii.plate),
+        border: Border.all(color: PlateColors.foreground, width: 1.5),
       ),
       child: Text(
         pretty(plate),
         style: TextStyle(
-          color: const Color(0xFF111827),
+          color: PlateColors.foreground,
           fontWeight: FontWeight.w800,
           fontSize: compact ? 11 : 13,
           letterSpacing: 0.6,

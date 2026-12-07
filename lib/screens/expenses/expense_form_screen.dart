@@ -121,10 +121,18 @@ class _ExpenseFormScreenState extends State<ExpenseFormScreen> {
     };
   }
 
+  /// Miqdor va narxning oxirgi matni. Controller kursor joyi o'zgarganda
+  /// ham xabar beradi — maydonni shunchaki bosish qo'lda tuzatilgan
+  /// summani qayta yozib yubormasligi kerak.
+  String _lastQuantity = '';
+  String _lastPrice = '';
+
   @override
   void initState() {
     super.initState();
     if (_isFuel) {
+      _lastQuantity = _text[DetailKeys.quantity]!.text;
+      _lastPrice = _text[DetailKeys.unitPrice]!.text;
       _text[DetailKeys.quantity]!.addListener(_recalcFuelAmount);
       _text[DetailKeys.unitPrice]!.addListener(_recalcFuelAmount);
     }
@@ -133,8 +141,13 @@ class _ExpenseFormScreenState extends State<ExpenseFormScreen> {
   /// Yoqilg'ida miqdor va narx kiritilsa, summa avtomatik hisoblanadi.
   /// Foydalanuvchi summani keyin qo'lda o'zgartirishi mumkin.
   void _recalcFuelAmount() {
-    final q = parseDecimal(_text[DetailKeys.quantity]!.text);
-    final p = parseGroupedInt(_text[DetailKeys.unitPrice]!.text);
+    final qText = _text[DetailKeys.quantity]!.text;
+    final pText = _text[DetailKeys.unitPrice]!.text;
+    if (qText == _lastQuantity && pText == _lastPrice) return;
+    _lastQuantity = qText;
+    _lastPrice = pText;
+    final q = parseDecimal(qText);
+    final p = parseGroupedInt(pText);
     if (q == null || p == null || q <= 0 || p <= 0) return;
     final sum = formatNumber((q * p).round());
     if (_amount.text != sum) {
@@ -485,6 +498,7 @@ class _ExpenseFormScreenState extends State<ExpenseFormScreen> {
               TextFormField(
                 key: const ValueKey('note'),
                 controller: _note,
+                autocorrect: false,
                 decoration: const InputDecoration(
                   labelText: 'Izoh',
                   prefixIcon: Icon(Icons.notes_rounded),

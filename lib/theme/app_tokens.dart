@@ -15,6 +15,9 @@ abstract final class Radii {
   static const double card = 20;
   static const double control = 14;
 
+  /// Davlat raqami belgisi.
+  static const double plate = 6;
+
   static const double nav = 999;
 
   static const BorderRadius navAll = BorderRadius.all(Radius.circular(nav));
@@ -31,6 +34,22 @@ abstract final class Motion {
 
   /// Kenglik, rang kabi o'zgarishlar uchun asosiy egri chiziq.
   static const Curve emphasized = Cubic(0.2, 0, 0, 1);
+
+  /// Yo'qolayotgan element (sekin boshlanib tezlashadi).
+  static const Curve exit = Curves.easeIn;
+
+  /// Paydo bo'layotgan element (tez boshlanib sekinlashadi).
+  static const Curve enter = Curves.easeOut;
+
+  /// Tanlangan ikonkaning kichik «sakrashi».
+  static const Curve pop = Curves.easeOutBack;
+}
+
+/// Davlat raqami belgisi ranglari — haqiqiy raqam kabi oq fon va qora
+/// yozuv, shuning uchun qorong'i rejimda ham o'zgarmaydi.
+abstract final class PlateColors {
+  static const Color background = Color(0xFFFFFFFF);
+  static const Color foreground = Color(0xFF111827);
 }
 
 /// Suzuvchi pastki menyu o'lchamlari.

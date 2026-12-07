@@ -51,7 +51,7 @@ test/        calculations_test.dart
 - [x] **7. Statistika bo'limi**
   - Ish: Davr tanlash (oy, yil, hammasi), jami va soni, kategoriyalar bo'yicha doiraviy diagramma va foizli ro'yxat, oxirgi 6 oy ustunli diagrammasi.
   - Tayyor: Diagrammadagi summalar Xarajatlar bo'limidagi jami bilan bir xil; ma'lumot yo'q holati ko'rsatiladi.
-- [ ] **8. Sayqal va to'liq tekshiruv**
+- [x] **8. Sayqal va to'liq tekshiruv**
   - Ish: Bo'sh holatlar, matnlar, kichik ekranlarda ko'rinish, ilova nomi va ikonkasi; 6 ta user story va kengaytirilgan talablarni boshidan oxirigacha qo'lda o'tkazish.
   - Tayyor: `flutter analyze` toza, testlar yashil, topilgan xatolar tuzatilgan.
 - [ ] **9. Topshirish**
@@ -91,3 +91,6 @@ Bosqichlar davomida qabul qilingan muhim tanlovlar shu yerga sana bilan yoziladi
 - 2026-12-07 — 6-bosqich: kunlar farqi UTC sanalarda hisoblanadi — yozgi/qishki vaqt o'tishida kun 23 yoki 25 soat bo'lib, natija bir kunga siljimasin.
 - 2026-12-07 — 7-bosqich: Statistika davr filtri uchun Xarajatlar bo'limidagi `ExpenseFilter`dan foydalanadi — ikki bo'limdagi jami summa doim bir xil (widget test bilan tekshiriladi). Taqsimot, oxirgi 6 oy va qisqa summa formati — `lib/utils/statistics.dart`.
 - 2026-12-07 — 7-bosqich: ustunli diagrammada o'q raqamlari o'rniga har ustun tepasida qisqa summa («495 ming», «1 mln»); joriy oy to'q rangda. Halqa o'rtasida kategoriyalar soni — jami summa yuqoridagi kartada.
+- 2026-12-07 — 8-bosqich: ilova ikonkasi qo'shimcha paketsiz yasaladi — `tool/app_icon_test.dart` Flutter vidjetini 1024 px PNG'ga chizadi, `tool/make_icons.sh` (macOS `sips`) Android va iOS o'lchamlarini oladi. iOS talabi bo'yicha ikonkada shaffoflik yo'q. Ilova nomi ikkala platformada «Car Tracker».
+- 2026-12-07 — 8-bosqich audit: yoqilg'i formasida qo'lda tuzatilgan summa maydonni bosganda qayta hisoblanib ketardi — endi faqat miqdor yoki narx o'zgarganda hisoblanadi (regressiya testi bor). Animatsiya egri chiziqlari `Motion`ga, raqam belgisi ranglari `PlateColors`ga ko'chirildi; mashina kartasidagi tanlov chizig'i olib tashlandi (urg'u fon rangi bilan); harakatni kamaytirish rejimi barcha animatsiyalarda hisobga olinadi; Statistika bo'sh holatiga «Xarajat qo'shish» tugmasi qo'shildi.
+- 2026-12-07 — 8-bosqich: ataylab o'zgartirilmagan joylar — moy xarajatida probeg 0 bo'lsa mashina holati o'zgarmaydi (xato emas, «oldinga» qoidasi); xarajat tahrirlanganda avvalgi ta'sir qaytarilmaydi (4-bosqich qarori bilan bir xil sabab).

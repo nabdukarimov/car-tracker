@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../utils/formatters.dart';
 
+import '../theme/app_tokens.dart';
+
 /// Sana tanlash maydoni: bosilganda kalendar ochiladi, tanlangan sana
 /// o'chirish tugmasi bilan tozalanishi mumkin (ixtiyoriy maydonlar uchun).
 class DateField extends StatelessWidget {
@@ -50,7 +52,7 @@ class DateField extends StatelessWidget {
     final v = value;
     return InkWell(
       onTap: () => _pick(context),
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: Radii.controlAll,
       child: InputDecorator(
         decoration: InputDecoration(
           labelText: label,

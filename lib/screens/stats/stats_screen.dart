@@ -15,7 +15,10 @@ import '../cars/car_form_screen.dart';
 /// Statistika: tanlangan davrdagi jami, kategoriyalar bo'yicha taqsimot
 /// (doiraviy diagramma va foizli ro'yxat) va oxirgi 6 oy diagrammasi.
 class StatsScreen extends StatefulWidget {
-  const StatsScreen({super.key});
+  const StatsScreen({super.key, required this.onAddExpense});
+
+  /// Xarajat yo'q holatidagi tugma: Asosiy oynadagi kategoriyalar to'riga.
+  final VoidCallback onAddExpense;
 
   @override
   State<StatsScreen> createState() => _StatsScreenState();
@@ -39,8 +42,10 @@ class _StatsScreenState extends State<StatsScreen> {
           message: car == null
               ? 'Avval mashina qo\'shing — statistika uning xarajatlari bo\'yicha tuziladi.'
               : 'Xarajat qo\'shilgach, ular kategoriya va oylar bo\'yicha shu yerda tahlil qilinadi.',
-          actionLabel: car == null ? 'Mashina qo\'shish' : null,
-          onAction: car == null ? () => CarFormScreen.open(context) : null,
+          actionLabel: car == null ? 'Mashina qo\'shish' : 'Xarajat qo\'shish',
+          onAction: car == null
+              ? () => CarFormScreen.open(context)
+              : widget.onAddExpense,
         ),
       );
     }

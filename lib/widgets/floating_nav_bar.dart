@@ -159,7 +159,7 @@ class _NavButton extends StatelessWidget {
                 // Tanlanganda ikonka kichik «sakrash» bilan almashadi.
                 AnimatedSwitcher(
                   duration: duration,
-                  switchInCurve: Curves.easeOutBack,
+                  switchInCurve: Motion.pop,
                   transitionBuilder: (child, animation) =>
                       ScaleTransition(scale: animation, child: child),
                   child: Icon(

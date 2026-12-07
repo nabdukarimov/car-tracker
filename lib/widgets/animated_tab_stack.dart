@@ -39,12 +39,12 @@ class _AnimatedTabStackState extends State<AnimatedTabStack>
   late final Animation<double> _outFade = Tween(begin: 1.0, end: 0.0).animate(
     CurvedAnimation(
       parent: _controller,
-      curve: const Interval(0, 0.35, curve: Curves.easeIn),
+      curve: const Interval(0, 0.35, curve: Motion.exit),
     ),
   );
   late final Animation<double> _inFade = CurvedAnimation(
     parent: _controller,
-    curve: const Interval(0.3, 1, curve: Curves.easeOut),
+    curve: const Interval(0.3, 1, curve: Motion.enter),
   );
   late final Animation<double> _move = CurvedAnimation(
     parent: _controller,

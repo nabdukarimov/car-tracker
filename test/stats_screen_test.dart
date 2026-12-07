@@ -61,6 +61,11 @@ void main() {
   testWidgets('xarajat yo\'q bo\'lsa bo\'sh holat', (tester) async {
     await openStats(tester, const []);
     expect(find.text('Statistika uchun ma\'lumot yo\'q'), findsOneWidget);
+
+    // Amal tugmasi Asosiy oynadagi kategoriyalar to'riga olib boradi.
+    await tester.tap(find.text('Xarajat qo\'shish'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('category-fuel')), findsOneWidget);
   });
 
   testWidgets('shu oy: jami, soni va kategoriya ulushlari', (tester) async {

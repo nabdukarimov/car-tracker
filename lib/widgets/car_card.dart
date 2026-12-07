@@ -36,17 +36,17 @@ class CarCard extends StatelessWidget {
     final muted = text.bodySmall?.copyWith(color: scheme.onSurfaceVariant);
 
     return AnimatedContainer(
-      duration: Motion.medium,
+      duration: MediaQuery.disableAnimationsOf(context)
+          ? Duration.zero
+          : Motion.medium,
       curve: Motion.emphasized,
       decoration: BoxDecoration(
         color: selected
             ? scheme.primaryContainer.withValues(alpha: 0.45)
             : scheme.surfaceContainer,
+        // Tanlangan karta chiziq bilan emas, fon rangi, to'q ikonka va
+        // belgi bilan ajraladi (dizayn qoidasi).
         borderRadius: Radii.cardAll,
-        border: Border.all(
-          color: selected ? scheme.primary : Colors.transparent,
-          width: 2,
-        ),
       ),
       child: Material(
         type: MaterialType.transparency,
