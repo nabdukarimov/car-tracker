@@ -98,6 +98,12 @@ abstract final class AppTheme {
           shape: const RoundedRectangleBorder(borderRadius: Radii.controlAll),
         ),
       ),
+      // Xabar paneli menyu ustida «suzadi», burchaklari yumaloq.
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        shape: const RoundedRectangleBorder(borderRadius: Radii.controlAll),
+        insetPadding: const EdgeInsets.fromLTRB(Gap.lg, 0, Gap.lg, Gap.sm),
+      ),
       chipTheme: base.chipTheme.copyWith(
         shape: const RoundedRectangleBorder(borderRadius: Radii.controlAll),
       ),

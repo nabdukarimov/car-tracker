@@ -52,14 +52,28 @@ void main() {
     expect(labelIn(1, 'Xarajatlar'), findsOneWidget);
   });
 
-  testWidgets('«Mashina qo\'shish» tugmasi Mashinalar bo\'limiga o\'tkazadi', (
-    tester,
-  ) async {
+  testWidgets('«Mashina qo\'shish» tugmasi formani ochadi', (tester) async {
     await tester.pumpWidget(CarTrackerApp(state: state));
 
     await tester.tap(find.widgetWithText(FilledButton, 'Mashina qo\'shish'));
     await tester.pumpAndSettle();
 
-    expect(visibleText('Mashinalar ro\'yxati bo\'sh'), findsOneWidget);
+    expect(find.text('Yangi mashina'), findsOneWidget);
+  });
+
+  testWidgets('tor ekran va katta shriftda menyu sig\'adi', (tester) async {
+    tester.view.physicalSize = const Size(320 * 3, 640 * 3);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    tester.platformDispatcher.textScaleFactorTestValue = 1.6;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+
+    await tester.pumpWidget(CarTrackerApp(state: state));
+    for (var i = 0; i < 4; i++) {
+      await tester.tap(navItem(i));
+      await tester.pumpAndSettle();
+      // Sig'may qolsa Flutter xato tashlaydi va test yiqiladi.
+      expect(tester.takeException(), isNull);
+    }
   });
 }

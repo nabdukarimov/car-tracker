@@ -37,9 +37,8 @@ abstract final class Motion {
 abstract final class NavMetrics {
   static const double height = 68;
 
-  /// Kontent menyu ostida qolib ketmasligi uchun pastki bo'shliq
-  /// (menyu balandligi + uning ostidagi chekka + zaxira).
-  static const double clearance = height + Gap.md + Gap.xl;
+  /// Tanlanmagan (faqat ikonkali) band kengligi.
+  static const double iconSlot = 56;
 }
 
 /// Ilovaning asosiy rangi — butun rang sxemasi shundan hosil bo'ladi.

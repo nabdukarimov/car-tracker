@@ -36,7 +36,7 @@ test/        calculations_test.dart
 - [x] **2. Modellar va baza**
   - Ish: `Car`, `Expense`, `ExpenseCategory` (14 ta), `FuelType` (6 ta); SQLite jadvallari (`cars`, `expenses` + `details` JSON); repository'lar; `AppState` (mashinalar, tanlangan mashina, xarajatlar).
   - Tayyor: Kod orqali qo'shilgan mashina va xarajat ilova qayta ochilganda saqlanib qoladi.
-- [ ] **3. Mashinalar bo'limi**
+- [x] **3. Mashinalar bo'limi**
   - Ish: Ro'yxat, bo'limlarga ajratilgan ro'yxatdan o'tkazish formasi (asosiy, yoqilg'i, probeg, motor moyi, balonlar, hujjatlar), validatsiya, tanlash, tahrirlash, o'chirish (tasdiq bilan). Elektr mashinada moy bo'limi yashiriladi.
   - Tayyor: Majburiy maydon bo'sh bo'lsa saqlanmaydi; bir nechta mashina saqlanadi va tanlash ishlaydi (US-1.1).
 - [ ] **4. Xarajat qo'shish**
@@ -77,3 +77,6 @@ Bosqichlar davomida qabul qilingan muhim tanlovlar shu yerga sana bilan yoziladi
 - 2026-12-07 — `AppState` qoidasi: avval bazaga yoziladi, keyin xotiradagi ro'yxat yangilanadi. Tanlangan mashina `settings` jadvalida saqlanadi — ilova qayta ochilganda o'sha mashina tanlangan turadi.
 - 2026-12-07 — Mashina o'chirilganda xarajatlarini baza o'zi o'chiradi (`ON DELETE CASCADE`, `PRAGMA foreign_keys = ON`).
 - 2026-12-07 — Testlar uchun `sqflite_common_ffi` (faqat `dev_dependencies`, ilovaga kirmaydi) qo'shildi — bazani telefonsiz sinash uchun. Korporativ tarmoq GitHub release fayllarini bloklagani uchun `pubspec.yaml`da `hooks: sqlite3: source: system` — testlar kompyuterdagi SQLite'ni ishlatadi.
+- 2026-12-07 — 3-bosqich: «Mashina qo'shish» tugmasi `FloatingActionButton` emas, sarlavhadagi `IconButton.filled` — suzuvchi menyu FAB'ni yopib qo'yardi. AppBar o'z `IconButtonTheme`i bilan ikonka rangini xiralashtirgani uchun tugma ranglari aniq beriladi.
+- 2026-12-07 — Formada xatolar birinchi «Saqlash» bosilgandan keyin chiqadi (`AutovalidateMode` shu paytdan `always`); erkin matn maydonlarida `autocorrect: false` (iOS «Oq»ni «Oh»ga o'zgartirardi).
+- 2026-12-07 — Suzuvchi menyu kengligi chegaralandi (uzun nom «…» bilan qisqaradi), bo'sh holat kichik ekranda aylantiriladi — 320 px ekran va 1.6× shriftda ham toshib chiqmaydi (testda tekshiriladi).

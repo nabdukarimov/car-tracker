@@ -20,6 +20,15 @@ class ExpenseRepository {
     return rows.map(Expense.fromMap).toList();
   }
 
+  /// Mashina xarajatlari soni (o'chirishdan oldin ogohlantirish uchun).
+  Future<int> countForCar(int carId) async {
+    final rows = await _db.rawQuery(
+      'SELECT COUNT(*) AS n FROM expenses WHERE car_id = ?',
+      [carId],
+    );
+    return rows.first['n'] as int;
+  }
+
   Future<Expense> insert(Expense e) async {
     final id = await _db.insert('expenses', e.toMap()..remove('id'));
     return e.copyWith(id: id);

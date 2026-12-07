@@ -69,21 +69,32 @@ class FloatingNavBar extends StatelessWidget {
                     color: scheme.outlineVariant.withValues(alpha: 0.4),
                   ),
                 ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    for (var i = 0; i < items.length; i++)
-                      _NavButton(
-                        key: ValueKey('nav-$i'),
-                        item: items[i],
-                        selected: i == selectedIndex,
-                        onTap: () {
-                          if (i == selectedIndex) return;
-                          HapticFeedback.selectionClick();
-                          onSelected(i);
-                        },
-                      ),
-                  ],
+                // Tanlanmagan bandlar faqat ikonka (o'zgarmas kenglik),
+                // tanlangani qolgan joyni oladi — uzun nom yoki katta shrift
+                // bo'lsa nom «…» bilan qisqaradi, menyu sig'may qolmaydi.
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final maxSelected =
+                        constraints.maxWidth -
+                        (items.length - 1) * NavMetrics.iconSlot;
+                    return Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        for (var i = 0; i < items.length; i++)
+                          _NavButton(
+                            key: ValueKey('nav-$i'),
+                            item: items[i],
+                            selected: i == selectedIndex,
+                            maxWidth: maxSelected,
+                            onTap: () {
+                              if (i == selectedIndex) return;
+                              HapticFeedback.selectionClick();
+                              onSelected(i);
+                            },
+                          ),
+                      ],
+                    );
+                  },
                 ),
               ),
             ),
@@ -99,11 +110,13 @@ class _NavButton extends StatelessWidget {
     super.key,
     required this.item,
     required this.selected,
+    required this.maxWidth,
     required this.onTap,
   });
 
   final FloatingNavItem item;
   final bool selected;
+  final double maxWidth;
   final VoidCallback onTap;
 
   @override
@@ -125,8 +138,12 @@ class _NavButton extends StatelessWidget {
           duration: duration,
           curve: Motion.emphasized,
           height: double.infinity,
+          constraints: BoxConstraints(
+            minWidth: NavMetrics.iconSlot,
+            maxWidth: selected ? maxWidth : NavMetrics.iconSlot,
+          ),
           padding: EdgeInsets.symmetric(
-            horizontal: selected ? Gap.lg + Gap.xs : Gap.md + Gap.xs,
+            horizontal: selected ? Gap.lg + Gap.xs : Gap.lg,
           ),
           decoration: BoxDecoration(
             color: selected ? scheme.primary : Colors.transparent,
@@ -149,23 +166,27 @@ class _NavButton extends StatelessWidget {
                 ),
               ),
               // Nom faqat tanlangan bandda: kenglik silliq ochiladi.
-              AnimatedSize(
-                duration: duration,
-                curve: Motion.emphasized,
-                child: selected
-                    ? Padding(
-                        padding: const EdgeInsets.only(left: Gap.sm),
-                        child: Text(
-                          item.label,
-                          maxLines: 1,
-                          style: Theme.of(context).textTheme.labelLarge
-                              ?.copyWith(
-                                color: fg,
-                                fontWeight: FontWeight.w700,
-                              ),
-                        ),
-                      )
-                    : const SizedBox.shrink(),
+              Flexible(
+                child: AnimatedSize(
+                  duration: duration,
+                  curve: Motion.emphasized,
+                  child: selected
+                      ? Padding(
+                          padding: const EdgeInsets.only(left: Gap.sm),
+                          child: Text(
+                            item.label,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            softWrap: false,
+                            style: Theme.of(context).textTheme.labelLarge
+                                ?.copyWith(
+                                  color: fg,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                          ),
+                        )
+                      : const SizedBox.shrink(),
+                ),
               ),
             ],
           ),

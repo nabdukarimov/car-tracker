@@ -1,0 +1,64 @@
+import 'package:flutter/material.dart';
+
+import '../utils/formatters.dart';
+
+/// Sana tanlash maydoni: bosilganda kalendar ochiladi, tanlangan sana
+/// o'chirish tugmasi bilan tozalanishi mumkin (ixtiyoriy maydonlar uchun).
+class DateField extends StatelessWidget {
+  const DateField({
+    super.key,
+    required this.label,
+    required this.value,
+    required this.onChanged,
+    required this.firstDate,
+    required this.lastDate,
+    this.icon = Icons.event_rounded,
+    this.helper,
+  });
+
+  final String label;
+  final DateTime? value;
+  final ValueChanged<DateTime?> onChanged;
+  final DateTime firstDate;
+  final DateTime lastDate;
+  final IconData icon;
+  final String? helper;
+
+  Future<void> _pick(BuildContext context) async {
+    final now = DateTime.now();
+    final initial = value ?? (now.isAfter(lastDate) ? lastDate : now);
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: initial.isBefore(firstDate) ? firstDate : initial,
+      firstDate: firstDate,
+      lastDate: lastDate,
+      helpText: label,
+    );
+    if (picked != null) onChanged(picked);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final v = value;
+    return InkWell(
+      onTap: () => _pick(context),
+      borderRadius: BorderRadius.circular(14),
+      child: InputDecorator(
+        decoration: InputDecoration(
+          labelText: label,
+          helperText: helper,
+          prefixIcon: Icon(icon),
+          suffixIcon: v == null
+              ? null
+              : IconButton(
+                  tooltip: 'Tozalash',
+                  icon: const Icon(Icons.close_rounded),
+                  onPressed: () => onChanged(null),
+                ),
+        ),
+        isEmpty: v == null,
+        child: v == null ? null : Text(formatDate(v)),
+      ),
+    );
+  }
+}

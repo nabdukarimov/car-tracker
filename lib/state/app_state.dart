@@ -56,6 +56,9 @@ class AppState extends ChangeNotifier {
   /// Tanlangan mashina xarajatlari, yangidan eskiga.
   List<Expense> get expenses => List.unmodifiable(_expenseList);
 
+  /// Mashinaning xarajatlari soni (tanlanmagan mashina uchun ham).
+  Future<int> expenseCountFor(int carId) => _expenses.countForCar(carId);
+
   // ---- Mashinalar ----
 
   /// Yangi mashinani saqlaydi va uni tanlangan qiladi.

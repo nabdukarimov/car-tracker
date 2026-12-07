@@ -47,10 +47,14 @@ Ikki manba bor va ikkalasi ham bajariladi:
 - Holat ranglari: yaxshi — yashil, yaqinlashmoqda — sariq, muddati o'tgan — qizil; rang yonida doim matn ham bor (faqat rangga tayanilmaydi).
 - Har xarajat kategoriyasining o'z ikonkasi va rangi bor (`ExpenseCategory`da belgilanadi), ro'yxat, forma va diagrammada bir xil.
 - Raqamlar (summa, km) katta va qalin; yorliqlar kichik va xira.
-- Pastki menyu — suzuvchi, xira shishasimon fonli kapsula (`lib/widgets/floating_nav_bar.dart`): tanlangan band kengayib nomini ko'rsatadi, qolganlari faqat ikonka. Kontent menyu ostidan o'tadi (`extendBody`), shuning uchun ro'yxatlarning pastki bo'shlig'i kamida `NavMetrics.clearance`.
+- Pastki menyu — suzuvchi, xira shishasimon fonli kapsula (`lib/widgets/floating_nav_bar.dart`): tanlangan band kengayib nomini ko'rsatadi, qolganlari faqat ikonka. Kontent menyu ostidan o'tadi (`extendBody`), shuning uchun ro'yxatlarning pastki bo'shlig'iga `MediaQuery.paddingOf(context).bottom` qo'shiladi (menyu balandligi shu orqali keladi).
+- Uzun ro'yxat bo'lmagan formalar `ListView` emas, `SingleChildScrollView` + `Column`da: aks holda ekrandan chiqqan maydonlar `validate()`da tekshirilmaydi.
 - Bo'limlar orasida o'tish — Material 3 «shared axis X» (`lib/widgets/animated_tab_stack.dart`): eski bo'lim so'nadi, yangisi o'tish yo'nalishidan siljib chiqadi; bo'limlar holati saqlanadi.
 - Animatsiya davomiyligi va egri chiziqlari faqat `Motion`dan (`lib/theme/app_tokens.dart`). Telefonda «harakatni kamaytirish» yoqilgan bo'lsa animatsiyalar o'chadi.
-- Asosiy amal (xarajat qo'shish) — `FloatingActionButton`.
+- Bo'lim ichida `FloatingActionButton` ishlatilmaydi — suzuvchi menyu ostida qolib ketadi. Qo'shish amali sarlavhadagi `IconButton.filled` (+) yoki Asosiy oynadagi kategoriyalar to'ri orqali.
+- Xabarlar (`SnackBar`) suzuvchi, yumaloq burchakli (temada sozlangan).
+- Erkin matn maydonlarida (marka, model, rang, raqam, VIN) `autocorrect: false` — iOS avtotuzatishi so'zlarni buzadi («Oq» → «Oh»).
+- Formada xatolar birinchi «Saqlash» bosilgandan keyin ko'rsatiladi, oldin emas.
 - Har ekranda bo'sh holat: ikonka, bir qator izoh va amal tugmasi.
 
 ### Navigatsiya

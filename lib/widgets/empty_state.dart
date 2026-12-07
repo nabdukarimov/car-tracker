@@ -24,39 +24,60 @@ class EmptyState extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
 
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(Gap.xxl),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 88,
-              height: 88,
-              decoration: BoxDecoration(
-                color: scheme.primaryContainer,
-                shape: BoxShape.circle,
+    // Kichik ekran yoki katta shriftda sig'masa — aylantiriladi;
+    // sig'sa — markazda turadi.
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: constraints.maxHeight),
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(Gap.xxl),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 88,
+                    height: 88,
+                    decoration: BoxDecoration(
+                      color: scheme.primaryContainer,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      icon,
+                      size: 40,
+                      color: scheme.onPrimaryContainer,
+                    ),
+                  ),
+                  const SizedBox(height: Gap.xl),
+                  Text(
+                    title,
+                    style: text.titleLarge,
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: Gap.sm),
+                  Text(
+                    message,
+                    style: text.bodyMedium?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  if (actionLabel != null && onAction != null) ...[
+                    const SizedBox(height: Gap.xl),
+                    FilledButton.icon(
+                      onPressed: onAction,
+                      icon: const Icon(Icons.add_rounded),
+                      label: Text(actionLabel!),
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size(200, 52),
+                      ),
+                    ),
+                  ],
+                ],
               ),
-              child: Icon(icon, size: 40, color: scheme.onPrimaryContainer),
             ),
-            const SizedBox(height: Gap.xl),
-            Text(title, style: text.titleLarge, textAlign: TextAlign.center),
-            const SizedBox(height: Gap.sm),
-            Text(
-              message,
-              style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
-              textAlign: TextAlign.center,
-            ),
-            if (actionLabel != null && onAction != null) ...[
-              const SizedBox(height: Gap.xl),
-              FilledButton.icon(
-                onPressed: onAction,
-                icon: const Icon(Icons.add_rounded),
-                label: Text(actionLabel!),
-                style: FilledButton.styleFrom(minimumSize: const Size(200, 52)),
-              ),
-            ],
-          ],
+          ),
         ),
       ),
     );

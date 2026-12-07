@@ -53,7 +53,7 @@ class _AppShellState extends State<AppShell> {
       body: AnimatedTabStack(
         index: _index,
         children: [
-          HomeScreen(onAddCar: () => _select(carsTab)),
+          HomeScreen(onOpenCars: () => _select(carsTab)),
           const ExpensesScreen(),
           const StatsScreen(),
           const CarsScreen(),
