@@ -33,7 +33,7 @@ test/        calculations_test.dart
 - [x] **1. Tayyorgarlik va skelet**
   - Ish: `flutter create` (paket nomi `car_tracker`), paketlar (`sqflite`, `path`, `provider`, `intl`, `fl_chart`), Git repo, 4 bo'limli pastki menyu bo'sh sahifalar bilan.
   - Tayyor: Ilova simulyatorda ochiladi, 4 bo'lim orasida o'tish ishlaydi; birinchi commit.
-- [ ] **2. Modellar va baza**
+- [x] **2. Modellar va baza**
   - Ish: `Car`, `Expense`, `ExpenseCategory` (14 ta), `FuelType` (6 ta); SQLite jadvallari (`cars`, `expenses` + `details` JSON); repository'lar; `AppState` (mashinalar, tanlangan mashina, xarajatlar).
   - Tayyor: Kod orqali qo'shilgan mashina va xarajat ilova qayta ochilganda saqlanib qoladi.
 - [ ] **3. Mashinalar bo'limi**
@@ -73,3 +73,7 @@ Bosqichlar davomida qabul qilingan muhim tanlovlar shu yerga sana bilan yoziladi
 - 2026-12-07 — Loyiha egasi dizaynni tasdiqladi: moy oralig'i standarti 8 000 km, ilova nomi «Car Tracker».
 - 2026-12-07 — Zamonaviy dizayn so'raldi: Material 3, `#0F766E` asosiy rang, yorug'/qorong'i rejim; qoidalari CLAUDE.md «Dizayn tizimi» bo'limida, kodi `lib/theme/`da.
 - 2026-12-07 — Interfeys o'zbekcha lokal (`flutter_localizations`, `uz`) — kalendar va sana formatlari o'zbekcha. Shu sababli `intl` versiyasi SDK'ga bog'langan (`intl: any`).
+- 2026-12-07 — Sanalar bazada `yyyy-MM-dd` matni sifatida saqlanadi (`lib/models/db_date.dart`): SQL'da saralash va oraliq bo'yicha filtr to'g'ridan-to'g'ri ishlaydi.
+- 2026-12-07 — `AppState` qoidasi: avval bazaga yoziladi, keyin xotiradagi ro'yxat yangilanadi. Tanlangan mashina `settings` jadvalida saqlanadi — ilova qayta ochilganda o'sha mashina tanlangan turadi.
+- 2026-12-07 — Mashina o'chirilganda xarajatlarini baza o'zi o'chiradi (`ON DELETE CASCADE`, `PRAGMA foreign_keys = ON`).
+- 2026-12-07 — Testlar uchun `sqflite_common_ffi` (faqat `dev_dependencies`, ilovaga kirmaydi) qo'shildi — bazani telefonsiz sinash uchun. Korporativ tarmoq GitHub release fayllarini bloklagani uchun `pubspec.yaml`da `hooks: sqlite3: source: system` — testlar kompyuterdagi SQLite'ni ishlatadi.

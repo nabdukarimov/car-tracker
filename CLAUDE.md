@@ -9,7 +9,9 @@ PDP «AI full course» — 1-modul loyihasi (AI bilan tanishuv, Git va birinchi 
 - Holat boshqaruvi: `provider`.
 - Format: `intl` (sana, summa). Grafiklar: `fl_chart`.
 - Summalar butun son (so'm) sifatida saqlanadi.
+- Testlar uchun: `sqflite_common_ffi` (faqat `dev_dependencies`).
 - Boshqa paket foydalanuvchi bilan kelishmasdan qo'shilmaydi.
+- Tekshiruv: `flutter analyze` va `flutter test` har bosqich oxirida toza o'tishi shart.
 
 ## Talablar manbai
 

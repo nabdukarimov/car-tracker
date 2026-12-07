@@ -1,6 +1,9 @@
 import 'package:car_tracker/main.dart';
+import 'package:car_tracker/state/app_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'helpers.dart';
 
 Finder navItem(int i) => find.byKey(ValueKey('nav-$i'));
 
@@ -8,8 +11,14 @@ Finder navItem(int i) => find.byKey(ValueKey('nav-$i'));
 Finder visibleText(String text) => find.text(text, skipOffstage: true);
 
 void main() {
+  late AppState state;
+
+  setUpAll(initTestDatabase);
+  setUp(() async => state = await AppState.load(await openMemoryDatabase()));
+  tearDown(() => state.dispose());
+
   testWidgets('pastki menyu 4 bo\'lim orasida almashtiradi', (tester) async {
-    await tester.pumpWidget(const CarTrackerApp());
+    await tester.pumpWidget(CarTrackerApp(state: state));
 
     expect(visibleText('Hali mashina yo\'q'), findsOneWidget);
 
@@ -28,7 +37,7 @@ void main() {
   });
 
   testWidgets('faqat tanlangan bandda nomi ko\'rinadi', (tester) async {
-    await tester.pumpWidget(const CarTrackerApp());
+    await tester.pumpWidget(CarTrackerApp(state: state));
 
     Finder labelIn(int i, String label) =>
         find.descendant(of: navItem(i), matching: find.text(label));
@@ -46,7 +55,7 @@ void main() {
   testWidgets('«Mashina qo\'shish» tugmasi Mashinalar bo\'limiga o\'tkazadi', (
     tester,
   ) async {
-    await tester.pumpWidget(const CarTrackerApp());
+    await tester.pumpWidget(CarTrackerApp(state: state));
 
     await tester.tap(find.widgetWithText(FilledButton, 'Mashina qo\'shish'));
     await tester.pumpAndSettle();
