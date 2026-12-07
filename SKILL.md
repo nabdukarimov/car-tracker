@@ -1,0 +1,75 @@
+---
+name: car-tracker
+description: "Loyiha 1: Car tracker mobil ilova — loyihani bosqichma-bosqich qurish tartibi. Shu loyihada keyingi bosqichni boshlash, bosqichni yakunlash yoki holatni tekshirish so'ralganda ishlatiladi."
+---
+
+# Loyiha 1: Car tracker mobil ilova — ish tartibi
+
+## Qanday ishlanadi
+
+1. Pastdagi ro'yxatdan birinchi belgilanmagan bosqich topiladi.
+2. Boshlashdan oldin bosqich rejasi qisqa aytiladi va unga tegishli bandlar (CLAUDE.md: «Kengaytirilgan talablar» va TZ) qayta o'qiladi.
+3. Faqat shu bosqich bajariladi — keyingisiga o'tib ketilmaydi.
+4. «Tayyor» mezoni amalda tekshiriladi (simulyatorda ishga tushirib, sinab ko'rib), taxmin bilan emas.
+5. Natija va qanday tekshirilgani ko'rsatiladi; foydalanuvchi tasdiqlagach bosqich `[x]` qilinadi va commit taklif etiladi.
+6. Foydalanuvchining asosiy promptlari `PROMPTS.md`ga qo'shib boriladi.
+
+## Papka tuzilmasi
+
+```
+lib/
+  main.dart
+  models/    car.dart, expense.dart, expense_category.dart, fuel_type.dart
+  data/      app_database.dart, car_repository.dart, expense_repository.dart
+  state/     app_state.dart
+  screens/   home/, expenses/, stats/, cars/, expense_form/
+  widgets/   umumiy vidjetlar
+  utils/     calculations.dart, formatters.dart, validators.dart
+test/        calculations_test.dart
+```
+
+## Bosqichlar
+
+- [x] **1. Tayyorgarlik va skelet**
+  - Ish: `flutter create` (paket nomi `car_tracker`), paketlar (`sqflite`, `path`, `provider`, `intl`, `fl_chart`), Git repo, 4 bo'limli pastki menyu bo'sh sahifalar bilan.
+  - Tayyor: Ilova simulyatorda ochiladi, 4 bo'lim orasida o'tish ishlaydi; birinchi commit.
+- [ ] **2. Modellar va baza**
+  - Ish: `Car`, `Expense`, `ExpenseCategory` (14 ta), `FuelType` (6 ta); SQLite jadvallari (`cars`, `expenses` + `details` JSON); repository'lar; `AppState` (mashinalar, tanlangan mashina, xarajatlar).
+  - Tayyor: Kod orqali qo'shilgan mashina va xarajat ilova qayta ochilganda saqlanib qoladi.
+- [ ] **3. Mashinalar bo'limi**
+  - Ish: Ro'yxat, bo'limlarga ajratilgan ro'yxatdan o'tkazish formasi (asosiy, yoqilg'i, probeg, motor moyi, balonlar, hujjatlar), validatsiya, tanlash, tahrirlash, o'chirish (tasdiq bilan). Elektr mashinada moy bo'limi yashiriladi.
+  - Tayyor: Majburiy maydon bo'sh bo'lsa saqlanmaydi; bir nechta mashina saqlanadi va tanlash ishlaydi (US-1.1).
+- [ ] **4. Xarajat qo'shish**
+  - Ish: Kategoriya tanlash, umumiy maydonlar + har kategoriyaga xos maydonlar, yoqilg'ida summani avtomatik hisoblash, saqlaganda mashina holatini yangilash (probeg, moy, balon, sug'urta, texosmotr).
+  - Tayyor: 14 kategoriyaning har biri bo'yicha xarajat saqlanadi; summa/sana bo'sh bo'lsa saqlanmaydi; moy va sug'urta xarajati mashina ma'lumotini yangilaydi (US-1.2).
+- [ ] **5. Xarajatlar bo'limi**
+  - Ish: Oylar bo'yicha guruhlangan ro'yxat (yangidan eskiga), kategoriya va davr filtri, filtrlangan jami, tahrirlash va o'chirish.
+  - Tayyor: Filtr to'g'ri ishlaydi; tahrirlangan va o'chirilgan yozuv qayta ochilganda ham shunday qoladi (US-1.3, US-1.6).
+- [ ] **6. Asosiy oyna**
+  - Ish: Tanlangan mashina kartasi va almashtirish, holat ko'rsatkichlari (probeg, moygacha km, sug'urta, texosmotr, balon, shu oy jami) ranglari bilan, xarajat qo'shish to'ri, mashina yo'q holati. Hisob-kitoblar `calculations.dart`da va unit testlari bilan.
+  - Tayyor: Ko'rsatkichlar qo'lda hisoblangan natijaga mos; testlar yashil (US-1.4, US-1.5).
+- [ ] **7. Statistika bo'limi**
+  - Ish: Davr tanlash (oy, yil, hammasi), jami va soni, kategoriyalar bo'yicha doiraviy diagramma va foizli ro'yxat, oxirgi 6 oy ustunli diagrammasi.
+  - Tayyor: Diagrammadagi summalar Xarajatlar bo'limidagi jami bilan bir xil; ma'lumot yo'q holati ko'rsatiladi.
+- [ ] **8. Sayqal va to'liq tekshiruv**
+  - Ish: Bo'sh holatlar, matnlar, kichik ekranlarda ko'rinish, ilova nomi va ikonkasi; 6 ta user story va kengaytirilgan talablarni boshidan oxirigacha qo'lda o'tkazish.
+  - Tayyor: `flutter analyze` toza, testlar yashil, topilgan xatolar tuzatilgan.
+- [ ] **9. Topshirish**
+  - Ish: Release APK yig'ish, README (tavsif, skrinshotlar, ishga tushirish), `PROMPTS.md`, GitHub'ga push.
+  - Tayyor: APK Android telefonga o'rnatiladi va ishlaydi; GitHub'da kamida 5 ta mazmunli commit.
+
+## Yakuniy tekshiruv
+
+Topshirishdan oldin CLAUDE.md'dagi «Topshirish» va «Baholash» bo'limlari band-band solishtiriladi; bajarilmagan band bo'lsa ochiq aytiladi.
+
+## Qarorlar jurnali
+
+Bosqichlar davomida qabul qilingan muhim tanlovlar shu yerga sana bilan yoziladi.
+
+- 2026-12-07 — Saqlash uchun SQLite (`sqflite`), holat uchun `provider`, grafiklar uchun `fl_chart` tanlandi.
+- 2026-12-07 — Loyiha egasi TZ'ni kengaytirdi: 4 bo'limli menyu, mashinaning to'liq kartasi, 14 ta xarajat kategoriyasi, statistika. Tafsiloti CLAUDE.md'da.
+- 2026-12-07 — Kategoriyaga xos maydonlar alohida jadvallarda emas, `expenses.details` JSON ustunida saqlanadi: 14 ta jadval o'rniga bitta, statistika uchun kerakli maydonlar (summa, sana, kategoriya) baribir alohida ustunda.
+- 2026-12-07 — Flutter JDK 17 ga yo'naltirildi (`flutter config --jdk-dir`), aks holda Android yig'ilmaydi.
+- 2026-12-07 — Loyiha egasi dizaynni tasdiqladi: moy oralig'i standarti 8 000 km, ilova nomi «Car Tracker».
+- 2026-12-07 — Zamonaviy dizayn so'raldi: Material 3, `#0F766E` asosiy rang, yorug'/qorong'i rejim; qoidalari CLAUDE.md «Dizayn tizimi» bo'limida, kodi `lib/theme/`da.
+- 2026-12-07 — Interfeys o'zbekcha lokal (`flutter_localizations`, `uz`) — kalendar va sana formatlari o'zbekcha. Shu sababli `intl` versiyasi SDK'ga bog'langan (`intl: any`).
